@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>3D Viewer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101318;color:#eef2f7;font:14px system-ui;overflow:hidden}header{height:58px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;background:#191e26}h1{font-size:18px;margin:0}.tools{display:flex;gap:7px;flex-wrap:wrap;padding:10px;background:#191e26}button{background:#2b3442;color:#fff;border:1px solid #465366;border-radius:9px;padding:9px 11px;font-size:13px}button.primary{background:#3679d8;border:0}#stage{height:calc(100dvh - 146px);position:relative}canvas{display:block;width:100%;height:100%}#empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#aab5c5;gap:12px;padding:25px}#info{padding:7px 12px;color:#aab5c5;background:#191e26;font-size:12px}input{display:none}
+</style></head><body>
+<header><h1>3D Viewer</h1><span id="status">Ready</span></header>
+<div class="tools"><button class="primary" id="open">Open GLB</button><button id="reset">Reset view</button><button id="spin">Auto rotate: off</button><button id="shot">Screenshot</button><button id="bg">Background</button></div>
+<input id="file" type="file" accept=".glb,model/gltf-binary,application/octet-stream">
+<div id="stage"><div id="empty">Choose a GLB file to view it.<br>Drag to rotate · Pinch to zoom · Two fingers to pan</div></div>
+<div id="info">No model loaded</div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script>
+<script type="module" src="./viewer.js"></script></body></html>
