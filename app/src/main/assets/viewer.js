@@ -7,8 +7,12 @@ const scene=new THREE.Scene(); scene.background=new THREE.Color(0x101318);
 const camera=new THREE.PerspectiveCamera(45,1,.01,10000); camera.position.set(3,2.5,4);
 const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1;
 stage.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xffffff,0x596273,2));
-const key=new THREE.DirectionalLight(0xffffff,3); key.position.set(4,7,5); scene.add(key);
+// Balanced multi-direction lighting: keep model details visible while orbiting.
+scene.add(new THREE.HemisphereLight(0xffffff,0x85818a,2.4));
+scene.add(new THREE.AmbientLight(0xffffff,0.75));
+const key=new THREE.DirectionalLight(0xffffff,2.5); key.position.set(4,7,5); scene.add(key);
+const fill=new THREE.DirectionalLight(0xffffff,1.8); fill.position.set(-4,2,-5); scene.add(fill);
+const frontFill=new THREE.DirectionalLight(0xffffff,1.1); frontFill.position.set(0,1,-7); scene.add(frontFill);
 const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true; controls.dampingFactor=.06;
 let current=null, spinning=false, bg=0;
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
