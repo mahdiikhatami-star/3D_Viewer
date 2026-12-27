@@ -29,14 +29,10 @@ jobs:
           "$SDKMANAGER" --version
       - name: Install Android SDK platform
         run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
-      - name: Install Three.js and bundle viewer
+      - name: Bundle Three.js viewer into one classic JavaScript file
         run: |
-          npm install --no-save three@0.170.0
-          mkdir -p app/src/main/assets/vendor
-          cp node_modules/three/build/three.module.js app/src/main/assets/vendor/
-          cp node_modules/three/examples/jsm/controls/OrbitControls.js app/src/main/assets/vendor/
-          cp node_modules/three/examples/jsm/loaders/GLTFLoader.js app/src/main/assets/vendor/
-          cp -r node_modules/three/examples/jsm/utils app/src/main/assets/vendor/
+          npm install --no-save three@0.170.0 esbuild@0.24.2
+          npx esbuild app/src/main/assets/viewer.js --bundle --platform=browser --format=iife --target=es2020 --outfile=app/src/main/assets/viewer.bundle.js
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
