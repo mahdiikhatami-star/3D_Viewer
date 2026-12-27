@@ -8,13 +8,12 @@ const camera=new THREE.PerspectiveCamera(45,1,.01,10000);
 const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.outputColorSpace=THREE.SRGBColorSpace;
-// Avoid compressing already-dark material values with an aggressive filmic curve.
 renderer.toneMapping=THREE.NoToneMapping;
 renderer.toneMappingExposure=1;
+renderer.domElement.style.touchAction='none';
+renderer.domElement.style.userSelect='none';
 stage.appendChild(renderer.domElement);
 
-// Broad ambient illumination plus a dedicated lower fill prevents the underside
-// from depending on a single key-light direction.
 const hemi=new THREE.HemisphereLight(0xffffff,0xb8b8c2,1.8); scene.add(hemi);
 const ambient=new THREE.AmbientLight(0xffffff,1.35); scene.add(ambient);
 const key=new THREE.DirectionalLight(0xffffff,2.0); key.position.set(4,7,5); scene.add(key);
@@ -22,7 +21,13 @@ const fill=new THREE.DirectionalLight(0xffffff,1.4); fill.position.set(-4,2,-5);
 const frontFill=new THREE.DirectionalLight(0xffffff,0.9); frontFill.position.set(0,1,-7); scene.add(frontFill);
 const undersideFill=new THREE.DirectionalLight(0xffffff,2.2); undersideFill.position.set(0,-7,0); scene.add(undersideFill);
 
-const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true; controls.dampingFactor=.06;
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;
+controls.dampingFactor=.06;
+controls.enableRotate=true;
+// Explicit touch mapping: one finger rotates; two fingers pan/zoom.
+controls.touches.ONE=THREE.TOUCH.ROTATE;
+controls.touches.TWO=THREE.TOUCH.DOLLY_PAN;
 let current=null, spinning=false, bg=0, unlit=false;
 const originalMaterials=new Map();
 function makeUnlitMaterial(material){
